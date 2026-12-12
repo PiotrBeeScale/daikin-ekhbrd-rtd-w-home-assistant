@@ -14,10 +14,24 @@ Complete, tested guide and YAML configuration for integrating **Daikin Altherma 
   - RTD-W `DA-` -> Converter `B-`
   - RTD-W `0V` -> Converter `GND`
 
-## 2. DIP Switch Configuration (`SW1`)
-- `SW1.1` – `SW1.7`: **OFF** (Standard Modbus control mode)
-- `SW1.8`: **ON** (Sets Modbus Slave ID = `1`, `9600 bps, 8N1`)
-- **Status LEDs:** Solid green `LED2` (`Figure 9a`) = OK / P1-P2 connected; blinking `LED3` = active bus communication.
+### Step 2: Find Your USB-to-RS485 Serial Port Path
+
+#### Optional: Proxmox VE USB Passthrough
+If you are running Home Assistant OS (HAOS) as a virtual machine on **Proxmox VE** (especially alongside an existing Zigbee USB dongle):
+1. Plug the USB-to-RS485 adapter into your Proxmox host.
+2. Open the Proxmox web UI (`https://<proxmox-ip>:8006`), select your Home Assistant VM in the left sidebar, and go to **Hardware**.
+3. Click **Add → USB Device**.
+4. Select **Use USB Vendor/Device ID** and choose your converter from the dropdown list (e.g. `0403:6001 Future Technology Devices International... FT232` or `WCH CH343`). *(Passing through by Vendor/Device ID ensures the RS485 adapter never conflicts with a Zigbee stick across reboots).*
+5. Make sure the **USB3** checkbox is **unchecked**, click **Add**, and restart your Home Assistant VM.
+
+#### Finding the Persistent Port Path in Home Assistant
+1. In Home Assistant, go to **Settings → System → Hardware → All Hardware**.
+2. Search for `FTDI` (or `USB`), expand the device details, and copy the full persistent path from the **`ID`** field, e.g.:
+   ```text
+   /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_XXXXXXXX-if00-port0
+   ```
+   *(Avoid using short `/dev/ttyUSB0` paths, as they can swap numbers with other USB devices on reboot).*
+
 
 ## 3. Important Field Settings Note (`BRC21A54`)
 Once RTD-W is properly detected as a `SUB` controller on the P1/P2 bus, the main `BRC21` controller dynamically unlocks two additional installer settings:
