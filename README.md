@@ -19,7 +19,7 @@ Complete, tested guide and YAML configuration for integrating **Daikin Altherma 
 - `SW1.8`: **ON** (Sets Modbus Slave ID = `1`, `9600 bps, 8N1`)
 - **Status LEDs:** Solid green `LED2` (`Figure 9a`) = OK / P1-P2 connected; blinking `LED3` = active bus communication.
 
-## 3. Important Field Settings Note (`BRC21A52/54`)
+## 3. Important Field Settings Note (`BRC21A54`)
 Once RTD-W is properly detected as a `SUB` controller on the P1/P2 bus, the main `BRC21` controller dynamically unlocks two additional installer settings:
 - **`0-04 = 1`** (confirms active secondary/SUB controller)
 - **Group `F`** (extended communication interface parameters)
