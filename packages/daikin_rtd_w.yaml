@@ -1,0 +1,254 @@
+modbus:
+  - name: daikin_rtd_w
+    type: serial
+    port: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_BH006SMB-if00-port0
+    baudrate: 9600
+    bytesize: 8
+    method: rtu
+    parity: N
+    stopbits: 1
+    delay: 1
+    message_wait_milliseconds: 30
+    timeout: 5
+
+    switches:
+      - name: "Daikin Priorytet Sterowania (Modbus + BRC)"
+        unique_id: daikin_rtdw_control_priority
+        slave: 1
+        address: 8 # H0008 (3 = On Change, 2 = Tylko lokalny BRC)
+        command_on: 3
+        command_off: 2
+
+      - name: "Daikin Krzywa Pogodowa"
+        unique_id: daikin_rtdw_weather_dependent
+        slave: 1
+        address: 10 # H0010 (0 = Stała temperatura, 1 = Krzywa pogodowa)
+        command_on: 1
+        command_off: 0
+        verify:
+          input_type: holding
+          address: 10
+          state_on: 1
+          state_off: 0
+
+      - name: "Daikin Ogrzewanie Pomieszczeń"
+        unique_id: daikin_rtdw_space_heating
+        slave: 1
+        address: 4 # H0004
+        command_on: 1
+        command_off: 0
+        verify:
+          input_type: holding
+          address: 4
+          state_on: 1
+          state_off: 0
+
+      - name: "Daikin CWU Podgrzewanie"
+        unique_id: daikin_rtdw_dhw
+        slave: 1
+        address: 6 # H0006
+        command_on: 1
+        command_off: 0
+        verify:
+          input_type: holding
+          address: 6
+          state_on: 1
+          state_off: 0
+
+      - name: "Daikin CWU Wymuszenie (Booster)"
+        unique_id: daikin_rtdw_dhw_booster
+        slave: 1
+        address: 7 # H0007
+        command_on: 1
+        command_off: 0
+
+      - name: "Daikin Tryb Cichy"
+        unique_id: daikin_rtdw_quiet_mode
+        slave: 1
+        address: 9 # H0009
+        command_on: 1
+        command_off: 0
+        verify:
+          input_type: holding
+          address: 9
+          state_on: 1
+          state_off: 0
+
+    sensors:
+      - name: "Daikin Temperatura Wody Zasilającej (LWT)"
+        unique_id: daikin_rtdw_actual_lwt
+        slave: 1
+        address: 123 # I0123
+        input_type: input
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scale: 0.01
+        precision: 1
+
+      - name: "Daikin Temperatura Wody Powrotnej (EWT)"
+        unique_id: daikin_rtdw_actual_ewt
+        slave: 1
+        address: 131 # I0131
+        input_type: input
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scale: 0.01
+        precision: 1
+
+      - name: "Daikin Temperatura Zasobnika CWU"
+        unique_id: daikin_rtdw_actual_dhw
+        slave: 1
+        address: 132 # I0132
+        input_type: input
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scale: 0.01
+        precision: 1
+
+      - name: "Daikin Temperatura Zewnętrzna"
+        unique_id: daikin_rtdw_outdoor_temp
+        slave: 1
+        address: 133 # I0133
+        input_type: input
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scale: 0.01
+        precision: 1
+
+      - name: "Daikin Temperatura w Pomieszczeniu (BRC)"
+        unique_id: daikin_rtdw_room_temp
+        slave: 1
+        address: 50 # I0050
+        input_type: input
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        scale: 0.01
+        precision: 1
+
+      - name: "Daikin Kod Błędu"
+        unique_id: daikin_rtdw_error_code
+        slave: 1
+        address: 22 # I0022
+        input_type: input
+
+      - name: "Daikin Praca Pompy Obiegowej"
+        unique_id: daikin_rtdw_pump_run
+        slave: 1
+        address: 71 # I0071
+        input_type: input
+
+      - name: "Daikin Praca Sprężarki"
+        unique_id: daikin_rtdw_compressor_run
+        slave: 1
+        address: 72 # I0072
+        input_type: input
+
+      - name: "Daikin Zawór 3D (0=CO, 1=CWU)"
+        unique_id: daikin_rtdw_3way_valve
+        slave: 1
+        address: 73 # I0073
+        input_type: input
+
+      - name: "Daikin Grzałka Zapasowa (CO)"
+        unique_id: daikin_rtdw_backup_heater
+        slave: 1
+        address: 74 # I0074
+        input_type: input
+
+      - name: "Daikin Grzałka Zasobnika (CWU)"
+        unique_id: daikin_rtdw_booster_heater
+        slave: 1
+        address: 75 # I0075
+        input_type: input
+
+      - name: "Daikin Odszranianie (Defrost)"
+        unique_id: daikin_rtdw_defrost
+        slave: 1
+        address: 76 # I0076
+        input_type: input
+
+input_number:
+  daikin_zadana_temperatura_wody_grzanie:
+    name: "Daikin Zadana Temperatura Wody (Grzanie)"
+    min: 25
+    max: 80
+    step: 1
+    unit_of_measurement: "°C"
+    icon: mdi:thermometer-water
+    mode: slider
+
+  daikin_zadana_temperatura_wewnetrzna:
+    name: "Daikin Zadana Temperatura Wewnętrzna"
+    min: 16
+    max: 32
+    step: 1
+    unit_of_measurement: "°C"
+    icon: mdi:home-thermometer-outline
+    mode: slider
+
+  daikin_przesuniecie_krzywej_grzewczej:
+    name: "Daikin Przesunięcie Krzywej Grzewczej"
+    min: -5
+    max: 5
+    step: 1
+    unit_of_measurement: "°C"
+    icon: mdi:chart-bell-curve-cumulative
+    mode: slider
+
+automation:
+  - id: daikin_rtdw_write_lwt_heat
+    alias: "Daikin RTD-W: Zapisz zadaną temperaturę wody"
+    triggers:
+      - trigger: state
+        entity_id: input_number.daikin_zadana_temperatura_wody_grzanie
+    actions:
+      - action: modbus.write_register
+        data:
+          hub: daikin_rtd_w
+          slave: 1
+          address: 1 # H0001
+          value: "{{ states('input_number.daikin_zadana_temperatura_wody_grzanie') | int }}"
+
+  - id: daikin_rtdw_write_room_temp
+    alias: "Daikin RTD-W: Zapisz zadaną temperaturę wewnętrzną"
+    triggers:
+      - trigger: state
+        entity_id: input_number.daikin_zadana_temperatura_wewnetrzna
+    actions:
+      - action: modbus.write_register
+        data:
+          hub: daikin_rtd_w
+          slave: 1
+          address: 5 # H0005
+          value: "{{ states('input_number.daikin_zadana_temperatura_wewnetrzna') | int }}"
+
+  - id: daikin_rtdw_write_curve_shift
+    alias: "Daikin RTD-W: Zapisz przesunięcie krzywej grzewczej"
+    triggers:
+      - trigger: state
+        entity_id: input_number.daikin_przesuniecie_krzywej_grzewczej
+    actions:
+      - action: modbus.write_register
+        data:
+          hub: daikin_rtd_w
+          slave: 1
+          address: 11 # H0011
+          value: "{{ states('input_number.daikin_przesuniecie_krzywej_grzewczej') | int }}"
+
+template:
+  - sensor:
+      - name: "Daikin Status Awarii"
+        unique_id: daikin_rtdw_error_status_text
+        icon: mdi:check-circle-outline
+        state: >
+          {% set code = states('sensor.daikin_kod_bledu') | int(255) %}
+          {% if code == 255 or code == 0 %}
+            OK (Brak błędów)
+          {% else %}
+            Awaria – kod: {{ code }}
+          {% endif %}
