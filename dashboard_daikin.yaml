@@ -1,1 +1,80 @@
+views:
+  - title: Daikin
+    path: daikin
+    icon: mdi:heat-pump
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: entities
+            title: Daikin Altherma HT – Control (RTD-W)
+            show_header_toggle: false
+            entities:
+              - entity: input_number.daikin_lwt_heat_setpoint
+                name: Leaving Water Setpoint (LWT)
+                icon: mdi:thermometer-water
+              - entity: input_number.daikin_room_temp_setpoint
+                name: Room Temperature Setpoint
+                icon: mdi:home-thermometer-outline
+              - entity: input_number.daikin_weather_curve_shift
+                name: Weather Curve Shift
+                icon: mdi:chart-bell-curve-cumulative
+              - type: divider
+              - entity: switch.daikin_space_heating
+                name: Space Heating
+                icon: mdi:radiator
+              - entity: switch.daikin_dhw_heating
+                name: DHW Tank Heating
+                icon: mdi:water-boiler
+              - entity: switch.daikin_dhw_booster
+                name: DHW Booster (Powerful)
+                icon: mdi:water-boiler-alert
+              - entity: switch.daikin_quiet_mode
+                name: Outdoor Unit Quiet Mode
+                icon: mdi:volume-low
+              - type: divider
+              - entity: switch.daikin_weather_dependent_curve
+                name: Weather-Dependent Curve (ON=Weather, OFF=Fixed)
+                icon: mdi:weather-partly-cloudy
+              - entity: switch.daikin_control_priority
+                name: Control Priority (ON=HA+BRC, OFF=BRC Only)
+                icon: mdi:account-switch
 
+          - type: entities
+            title: Daikin Altherma HT – Temperatures & Status
+            entities:
+              - entity: sensor.daikin_leaving_water_temp_lwt
+                name: Leaving Water Temp (LWT)
+                icon: mdi:thermometer-chevron-up
+              - entity: sensor.daikin_entering_water_temp_ewt
+                name: Entering Water Temp (EWT)
+                icon: mdi:thermometer-chevron-down
+              - entity: sensor.daikin_dhw_tank_temp
+                name: DHW Tank Temp
+                icon: mdi:coolant-temperature
+              - entity: sensor.daikin_outdoor_ambient_temp
+                name: Outdoor Ambient Temp
+                icon: mdi:home-thermometer
+              - entity: sensor.daikin_indoor_room_temp
+                name: Indoor Room Temp (BRC)
+                icon: mdi:thermometer
+              - type: divider
+              - entity: sensor.daikin_circulation_pump
+                name: Circulation Pump (0=Stop, 1=Run)
+                icon: mdi:pump
+              - entity: sensor.daikin_compressor
+                name: Compressor (0=Stop, 1=Run)
+                icon: mdi:engine
+              - entity: sensor.daikin_3_way_valve
+                name: 3-Way Valve (0=Space Heating, 1=DHW)
+                icon: mdi:valve
+              - entity: sensor.daikin_backup_heater
+                name: Backup Heater (0=Off, 1=On)
+                icon: mdi:heating-coil
+              - entity: sensor.daikin_dhw_booster_heater
+                name: DHW Booster Heater (0=Off, 1=On)
+                icon: mdi:water-boiler-auto
+              - entity: sensor.daikin_defrost
+                name: Defrost Mode (0=No, 1=Yes)
+                icon: mdi:snowflake-melt
+              - entity: sensor.daikin_fault_status
+                name: Heat Pump Status
