@@ -1,7 +1,7 @@
 modbus:
   - name: daikin_rtd_w
     type: serial
-    port: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_BH006SMB-if00-port0
+    port: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_XXXXXXXX-if00-port0
     baudrate: 9600
     bytesize: 8
     method: rtu
