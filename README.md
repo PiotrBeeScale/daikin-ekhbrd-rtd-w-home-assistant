@@ -49,3 +49,37 @@ In firmware `20670-1.07.14`, Modbus addresses map **1:1** to register numbers wi
   - `131` (`I0131`): Entering Water Temp – EWT (`scale: 0.01`)
   - `132` (`I0132`): DHW Tank Temp (`scale: 0.01`)
   - `133` (`I0133`): Outdoor Ambient Temp (`scale: 0.01`)
+## 5. Home Assistant Installation Guide
+
+### Step 1: Enable `packages` in Home Assistant
+If you haven't enabled packages yet, open your `configuration.yaml` (using **File Editor** or **Studio Code Server**) and add the following lines under the `homeassistant:` section:
+
+```yaml
+homeassistant:
+  packages: !include_dir_named packages
+```
+Create a folder named `packages` inside your `/config/` directory if it doesn't exist yet.
+
+### Step 2: Find Your USB-to-RS485 Serial Port Path
+1. Plug your USB-to-RS485 adapter into your Home Assistant host (if running under Proxmox VE, pass through the USB device via **Hardware → Add → USB Device → Use USB Vendor/Device ID**).
+2. In Home Assistant, go to **Settings → System → Hardware → All Hardware**.
+3. Search for `FTDI` (or `USB`), expand the device details, and copy the full persistent path from the **`ID`** field, e.g.:
+   ```text
+   /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_XXXXXXXX-if00-port0
+   ```
+
+### Step 3: Add the Package Configuration
+1. Copy the [`packages/daikin_rtd_w.yaml`](packages/daikin_rtd_w.yaml) file from this repository into your `/config/packages/` folder.
+2. Replace the `port:` value on line 4 with your own `/dev/serial/by-id/...` path copied in Step 2.
+3. Go to **Developer Tools → YAML → Check Configuration** and click **Restart** to fully initialize the Modbus hub, `input_number` helpers, and automations.
+
+### Step 4: Add the Dashboard View
+1. Go to your Home Assistant Dashboard and click the **Edit Dashboard** (pencil icon) in the top right corner.
+2. Click the three dots menu (`⋮`) → **Raw configuration editor**.
+3. Copy the contents of [`dashboard_daikin.yaml`](dashboard_daikin.yaml) and paste it into your dashboard configuration (if you already have existing views, paste starting from `- title: Daikin` at the bottom of your `views:` list).
+4. Click **Save**.
+
+### Step 5: First-Time Control Activation
+On your newly created **Daikin** dashboard tab:
+1. Turn **ON** the **Control Priority (ON=HA+BRC, OFF=BRC Only)** switch (writes `3` to `H0008`) so Home Assistant and the BRC21 wall controller can both adjust settings.
+2. If you want to control the Leaving Water Temperature (LWT) directly (`25–80 °C`), make sure **Weather-Dependent Curve** is turned **OFF** (`H0010 = 0`).
