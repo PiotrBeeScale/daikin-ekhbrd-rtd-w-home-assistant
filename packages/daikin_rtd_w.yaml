@@ -156,7 +156,7 @@ modbus:
       - name: "Daikin 3-Way Valve"
         unique_id: daikin_rtdw_3way_valve
         slave: 1
-        address: 73 # I0073
+        address: 78 # I0078
         input_type: input
 
       - name: "Daikin Backup Heater"
