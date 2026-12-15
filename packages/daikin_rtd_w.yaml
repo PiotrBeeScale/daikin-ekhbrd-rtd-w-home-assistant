@@ -18,11 +18,6 @@ modbus:
         address: 8 # H0008 (3 = On Change, 2 = Local BRC Only)
         command_on: 3
         command_off: 2
-        verify:
-          input_type: holding
-          address: 8
-          state_on: 3
-          state_off: 2
 
       - name: "Daikin Weather Dependent Curve"
         unique_id: daikin_rtdw_weather_dependent
@@ -153,28 +148,34 @@ modbus:
         address: 72 # I0072
         input_type: input
 
-      - name: "Daikin 3-Way Valve"
-        unique_id: daikin_rtdw_3way_valve
+      - name: "Daikin DHW Storage"
+        unique_id: daikin_rtdw_dhw_storage
         slave: 1
-        address: 78 # I0078
+        address: 78 # I0078 (0 = Not busy, 1 = Busy)
         input_type: input
 
-      - name: "Daikin Backup Heater"
-        unique_id: daikin_rtdw_backup_heater
+      - name: "Daikin DHW Reheat"
+        unique_id: daikin_rtdw_dhw_reheat
         slave: 1
-        address: 74 # I0074
+        address: 77 # I0077 (0 = Off, 1 = Busy)
         input_type: input
 
-      - name: "Daikin DHW Booster Heater"
-        unique_id: daikin_rtdw_booster_heater
+      - name: "Daikin DHW Disinfection"
+        unique_id: daikin_rtdw_dhw_disinfection
         slave: 1
-        address: 75 # I0075
+        address: 74 # I0074 (0 = Off, 1 = Active)
+        input_type: input
+
+      - name: "Daikin Setback Mode"
+        unique_id: daikin_rtdw_setback_mode
+        slave: 1
+        address: 75 # I0075 (0 = Off, 1 = Active)
         input_type: input
 
       - name: "Daikin Defrost"
         unique_id: daikin_rtdw_defrost
         slave: 1
-        address: 76 # I0076
+        address: 76 # I0076 (0 = Off, 1 = Busy)
         input_type: input
 
 input_number:
