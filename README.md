@@ -49,8 +49,7 @@ In firmware `20670-1.07.14`, Modbus addresses map **1:1** to register numbers wi
   - `8` (`H0008`): Control Priority (`2 = Local BRC only`, `3 = On Change / HA + BRC`)
   - `9` (`H0009`): Quiet Mode (`0 = Off`, `1 = On`)
   - `10` (`H0010`): Weather-Dependent Curve (`0 = Fixed LWT`, `1 = Weather Curve`)
-  - `11` (`H0011`): Weather Curve Shift (`-5 to +5 °C`)
-- **Input Registers (Read):**
+  - `11` (`H0011`): Weather Curve Shift (`-5 to +5 °C`)- **Input Registers (Read):**
   - `22` (`I0022`): Error Code (`255` = No Error / OK)
   - `50` (`I0050`): Indoor Room Temp (`scale: 0.01`)
   - `71` (`I0071`): Circulation Pump Status (`0 = Off`, `1 = On`)
@@ -58,12 +57,13 @@ In firmware `20670-1.07.14`, Modbus addresses map **1:1** to register numbers wi
   - `74` (`I0074`): DHW Disinfection (`0 = Off`, `1 = Active`)
   - `75` (`I0075`): Setback Mode (`0 = Off`, `1 = Active`)
   - `76` (`I0076`): Defrost Status (`0 = Off`, `1 = Busy`)
-  - `77` (`I0077`): DHW Reheat (`0 = Off`, `1 = Busy`)
-  - `78` (`I0078`): DHW Storage (`0 = Not busy`, `1 = Busy`)
+  - `77` (`I0077`): DHW Reheat *(Note: on EKHBRD models, `I0077` may remain `1` continuously due to protocol mapping differences; use `I0078` and `I0072` to reliably track active DHW and compressor cycles)*
+  - `78` (`I0078`): DHW Storage / Booster (`0 = Not busy`, `1 = Busy`)
   - `123` (`I0123`): Leaving Water Temp – LWT (`scale: 0.01`)
   - `131` (`I0131`): Entering Water Temp – EWT (`scale: 0.01`)
   - `132` (`I0132`): DHW Tank Temp (`scale: 0.01`)
   - `133` (`I0133`): Outdoor Ambient Temp (`scale: 0.01`)
+
 ## 5. Home Assistant Installation Guide
 
 ### Step 1: Enable `packages` in Home Assistant
