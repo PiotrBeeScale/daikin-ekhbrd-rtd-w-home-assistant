@@ -64,17 +64,20 @@ views:
               - entity: sensor.daikin_compressor
                 name: Compressor (0=Stop, 1=Run)
                 icon: mdi:engine
-              - entity: sensor.daikin_3_way_valve
-                name: 3-Way Valve (0=Space Heating, 1=DHW)
-                icon: mdi:valve
-              - entity: sensor.daikin_backup_heater
-                name: Backup Heater (0=Off, 1=On)
-                icon: mdi:heating-coil
-              - entity: sensor.daikin_dhw_booster_heater
-                name: DHW Booster Heater (0=Off, 1=On)
-                icon: mdi:water-boiler-auto
+              - entity: sensor.daikin_dhw_storage
+                name: DHW Storage (0=Not busy, 1=Busy)
+                icon: mdi:water-boiler
+              - entity: sensor.daikin_dhw_reheat
+                name: DHW Reheat (0=Off, 1=Busy)
+                icon: mdi:water-boiler-alert
+              - entity: sensor.daikin_dhw_disinfection
+                name: DHW Disinfection (0=Off, 1=Active)
+                icon: mdi:shield-plus-outline
+              - entity: sensor.daikin_setback_mode
+                name: Setback Mode (0=Off, 1=Active)
+                icon: mdi:weather-night
               - entity: sensor.daikin_defrost
-                name: Defrost Mode (0=No, 1=Yes)
+                name: Defrost Mode (0=Off, 1=Busy)
                 icon: mdi:snowflake-melt
               - entity: sensor.daikin_fault_status
                 name: Heat Pump Status
